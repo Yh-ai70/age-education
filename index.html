@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="연령별 발달 교육 학습 앱 — 영아부터 노년까지 발달 이론, 특성, 교수학습방법을 체계적으로 학습합니다.">
+  <title>연령별 교육 — 발달과 교수학습</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── 헤더 ── -->
+  <header class="header" role="banner">
+    <button class="btn-icon" id="menuBtn" aria-label="메뉴 열기" style="display:none">☰</button>
+
+    <h1 class="header__logo">
+      <span>연령별</span> 교육 발달
+    </h1>
+
+    <div class="search-box" role="search">
+      <span class="search-box__icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="이론가, 개념, 연령대 검색..."
+        aria-label="교육 내용 검색"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="header__actions">
+      <button class="btn-icon" id="quizBtn" title="퀴즈 풀기" aria-label="퀴즈 풀기">📝</button>
+      <button class="btn-icon fav-badge" id="favBtn" title="즐겨찾기" aria-label="즐겨찾기">☆</button>
+      <button class="btn-icon" id="printBtn" title="인쇄" aria-label="인쇄">🖨️</button>
+    </div>
+  </header>
+
+  <!-- ── 사이드바 ── -->
+  <nav class="sidebar" id="sidebar" aria-label="연령대 네비게이션">
+    <div class="sidebar__label">연령대 선택</div>
+    <ul id="ageNavList" role="list"></ul>
+    <div class="sidebar__footer">
+      <div class="sidebar__version">연령별 교육 앱 v1.0 | 대학생 학습용</div>
+    </div>
+  </nav>
+
+  <!-- ── 메인 콘텐츠 ── -->
+  <main class="main" id="mainContent" role="main">
+    <!-- 연령대 배너 -->
+    <div class="age-banner" id="ageBanner" role="region" aria-label="선택된 연령대 정보"></div>
+
+    <!-- 검색 모드 제목 -->
+    <h2 id="mainTitle" style="font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--text-secondary)"></h2>
+
+    <!-- 탭 네비게이션 -->
+    <nav class="tab-nav" role="tablist" aria-label="콘텐츠 탭">
+      <button class="tab-btn active" data-tab="theory"          role="tab" aria-selected="true">📖 발달 이론</button>
+      <button class="tab-btn"        data-tab="characteristics" role="tab" aria-selected="false">🌱 발달 특성</button>
+      <button class="tab-btn"        data-tab="teaching"        role="tab" aria-selected="false">🎓 교수학습방법</button>
+    </nav>
+
+    <!-- 탭 콘텐츠 -->
+    <div id="tabContent" role="tabpanel"></div>
+  </main>
+
+  <!-- ── 퀴즈 모달 ── -->
+  <div class="modal-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+    <div class="modal" id="quizModal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="quizModalTitle">📝 학습 퀴즈</h2>
+        <button class="modal__close" id="quizClose" aria-label="퀴즈 닫기">✕</button>
+      </div>
+      <div class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ── 스크립트 ── -->
+  <script>
+    // 전역 오류 캐치 (로딩 실패 시 안내)
+    window.addEventListener('error', function(e) {
+      console.error('스크립트 오류:', e.filename, e.lineno, e.message);
+      var el = document.getElementById('tabContent');
+      if (el) el.innerHTML = '<div style="padding:40px;color:#c0392b;font-size:14px;">⚠️ 스크립트 오류: ' + e.message + ' (' + (e.filename||'').split('/').pop() + ' 줄 ' + e.lineno + ')</div>';
+    });
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- 모바일 메뉴 버튼 표시 -->
+  <script>
+    if (window.innerWidth <= 900) {
+      document.getElementById('menuBtn').style.display = '';
+    }
+    window.addEventListener('resize', () => {
+      document.getElementById('menuBtn').style.display =
+        window.innerWidth <= 900 ? '' : 'none';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Claude Code 설정 (배포 불필요)
+.claude/
+.mcp.json
+
+# 내부 작업 목록
+todo.md
